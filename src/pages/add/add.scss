@@ -1,5 +1,47 @@
 page-add {
 
+    ion-datetime {
+        --background:                 transparent;
+        --wheel-highlight-background: transparent;
+        --wheel-fade-background-rgb:  255, 255, 255;
+    }
+
+    .badge-class {
+        background-color: transparent;
+        color: black;
+        font-weight: bold;
+    }
+
+    ion-list-header {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+
+        ion-label {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+    }
+
+    ion-footer {
+        ion-toolbar {
+            --padding-top: 0;
+            --padding-bottom: 0;
+            --padding-start: 0;
+            --padding-end: 0;
+            --min-height: 0;
+        }
+        ion-col {
+            padding: 0;
+        }
+        ion-button {
+            margin: 0;
+            height: 36px;
+            font-size: 13px;
+        }
+    }
+
     #add-image-icon{
         font-size:30pt;
         line-height: 10rem;

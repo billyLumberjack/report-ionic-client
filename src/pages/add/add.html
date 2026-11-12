@@ -52,7 +52,7 @@
         }
         <ion-item>
           <ion-label position="stacked">{{ 'FORM.DATE' | translate }}</ion-label>
-          <ion-datetime presentation="date" formControlName="Date" (ionCancel)="cleanField($event)"></ion-datetime>
+          <ion-datetime presentation="date" [preferWheel]="true" formControlName="Date" (ionCancel)="cleanField($event)"></ion-datetime>
         </ion-item>
         @if (displayValidationErrorsByName('Date')) {
           <validation-error

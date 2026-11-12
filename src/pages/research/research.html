@@ -39,16 +39,16 @@
         <ion-col size="12">
           <ion-label position="stacked">{{ 'FORM.DATE' | translate }}</ion-label>
         </ion-col>
-        <ion-col size="6">
+        <ion-col size="12">
           <ion-item>
             <ion-label position="stacked">{{ 'FORM.FROM' | translate }}</ion-label>
-            <ion-datetime presentation="date" [(ngModel)]="fromDate" (ionCancel)="cleanField($event)"></ion-datetime>
+            <ion-datetime presentation="date" [preferWheel]="true" [(ngModel)]="fromDate" (ionCancel)="cleanField($event)"></ion-datetime>
           </ion-item>
         </ion-col>
-        <ion-col size="6">
+        <ion-col size="12">
           <ion-item>
             <ion-label position="stacked">{{ 'FORM.TO' | translate }}</ion-label>
-            <ion-datetime presentation="date" [(ngModel)]="toDate" (ionCancel)="cleanField($event)"></ion-datetime>
+            <ion-datetime presentation="date" [preferWheel]="true" [(ngModel)]="toDate" (ionCancel)="cleanField($event)"></ion-datetime>
           </ion-item>
         </ion-col>
       </ion-row>
