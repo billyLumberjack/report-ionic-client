@@ -1,7 +1,8 @@
-import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy, AfterViewInit, OnDestroy } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { Storage } from '@ionic/storage-angular';
 import { SharedReportsProvider } from '../../providers/shared/shared';
+import * as leaflet from 'leaflet';
 
 @Component({
     selector: 'report',
@@ -11,15 +12,63 @@ import { SharedReportsProvider } from '../../providers/shared/shared';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class ReportComponent {
+export class ReportComponent implements AfterViewInit, OnDestroy {
 
   @Input() report;
+  private miniMap: any = null;
 
   constructor(
     public navCtrl: NavController,
     private storage: Storage,
     private shared: SharedReportsProvider
   ) {}
+
+  ngAfterViewInit(): void {
+    if (this.report?.geometry?.coordinates && this.report?._id) {
+      this.initMiniMap();
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.miniMap) {
+      this.miniMap.remove();
+      this.miniMap = null;
+    }
+  }
+
+  private initMiniMap(): void {
+    const container = document.getElementById('card-map-' + this.report._id);
+    if (!container) return;
+    try {
+      this.miniMap = leaflet.map(container, {
+        center: this.report.geometry.coordinates,
+        zoom: 13,
+        dragging: false,
+        zoomControl: false,
+        scrollWheelZoom: false,
+        touchZoom: false,
+        doubleClickZoom: false,
+        keyboard: false,
+        boxZoom: false,
+        attributionControl: false,
+      });
+      leaflet.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { maxZoom: 18, subdomains: ['a', 'b', 'c'] }
+      ).addTo(this.miniMap);
+      container.style.pointerEvents = 'none';
+      // Leaflet reads container size before CSS layout is finalised; invalidate once the container has real dimensions
+      const ro = new ResizeObserver(() => {
+        if (this.miniMap && container.getBoundingClientRect().width > 0) {
+          this.miniMap.invalidateSize();
+          ro.disconnect();
+        }
+      });
+      ro.observe(container);
+    } catch (error) {
+      console.warn('Mini-map init error:', error);
+    }
+  }
 
   itemSelected(obj) {
 

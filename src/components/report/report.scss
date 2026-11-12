@@ -18,6 +18,11 @@ report {
         background-size: cover;
     }
 
+    .card-map-bg {
+        height: 200px;
+        display: block;
+    }
+
     // Match the legacy (Ionic 3) card typography: near-black heading and
     // black info row, instead of Ionic 7's default grey card text.
     ion-card-content {

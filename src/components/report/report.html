@@ -10,7 +10,11 @@
   }
 
   @if (!report.Images) {
-    <div class="default-image-bg"></div>
+    @if (report.geometry?.coordinates) {
+      <div [id]="'card-map-' + report._id" class="card-map-bg"></div>
+    } @else {
+      <div class="default-image-bg"></div>
+    }
   }
 
   <ion-card-content>
