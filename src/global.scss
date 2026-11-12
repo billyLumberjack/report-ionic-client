@@ -52,7 +52,52 @@ ion-tab-bar {
 }
 
 ion-title {
-  --color: #1A365D;
+  --color: #3B7DD8;
   font-weight: 700;
   letter-spacing: -0.3px;
+}
+
+/* ---- Controls: Alpenglow Amber (#E8671A) ---- */
+
+/* Buttons */
+ion-button {
+  --ion-color-primary:          #E8671A;
+  --ion-color-primary-shade:    #CC5A16;
+  --ion-color-primary-tint:     #EA7631;
+  --ion-color-primary-contrast: #ffffff;
+}
+
+/* Range sliders — knob, active track, pin */
+ion-range {
+  --bar-background:        rgba(232, 103, 26, 0.33);
+  --bar-background-active: #E8671A;
+  --knob-background:       #E8671A;
+  --pin-background:        #E8671A;
+  --pin-color:             #ffffff;
+}
+
+/* Datetime picker — selected day highlight */
+ion-datetime {
+  --ion-color-primary:          #E8671A;
+  --ion-color-primary-rgb:      232, 103, 26;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade:    #CC5A16;
+  --ion-color-primary-tint:     #EA7631;
+}
+
+/* Item focus underline */
+ion-item {
+  --highlight-color-focused: #E8671A;
+  --highlight-color-valid:   #E8671A;
+}
+
+/* Select icon / underline when open */
+ion-select {
+  --highlight-color: #E8671A;
+}
+
+/* Searchbar cursor / active line */
+ion-searchbar {
+  --highlight-color: #E8671A;
+  --icon-color:      #E8671A;
 }
