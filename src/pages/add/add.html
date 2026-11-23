@@ -12,7 +12,7 @@
     <ion-list>
       <form novalidate id="newReportFormId" (ngSubmit)="submit()" [formGroup]="newReportForm">
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.TRIP-NAME' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.TRIP-NAME' | translate }} <span class="req">*</span></ion-label>
           <ion-input type="text" formControlName="TripName"></ion-input>
         </ion-item>
         @if (displayValidationErrorsByName('TripName')) {
@@ -20,7 +20,7 @@
           [errors]="newReportForm.get('TripName').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.REGION' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.REGION' | translate }} <span class="req">*</span></ion-label>
           <ion-select
             formControlName="Region" cancel-text="{{ 'FORM.CANCEL' | translate }}"
             ok-text="{{ 'FORM.OK' | translate }}"
@@ -35,7 +35,7 @@
           [errors]="newReportForm.get('Region').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.STARTING-FROM' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.STARTING-FROM' | translate }} <span class="req">*</span></ion-label>
           <ion-input type="text" formControlName="StartingFrom"></ion-input>
         </ion-item>
         @if (displayValidationErrorsByName('StartingFrom')) {
@@ -51,7 +51,7 @@
           [errors]="newReportForm.get('StartingValley').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.DATE' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.DATE' | translate }} <span class="req">*</span></ion-label>
           <ion-datetime presentation="date" [preferWheel]="true" formControlName="Date" (ionCancel)="cleanField($event)"></ion-datetime>
         </ion-item>
         @if (displayValidationErrorsByName('Date')) {
@@ -59,7 +59,7 @@
           [errors]="newReportForm.get('Date').errors"></validation-error>
         }
         <ion-list-header>
-          <ion-label position="stacked">{{ 'FORM.ELEVATION-GAIN' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.ELEVATION-GAIN' | translate }} <span class="req">*</span></ion-label>
           <ion-badge slot="end" class="badge-class">{{newReportForm.get('ElevationGain').value}}</ion-badge>
         </ion-list-header>
         <ion-item>
@@ -98,7 +98,7 @@
           [errors]="newReportForm.get('EndAltitude').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.GRADE' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.GRADE' | translate }} <span class="req">*</span></ion-label>
           <ion-select formControlName="Grade" cancel-text="{{ 'FORM.CANCEL' | translate }}"
             ok-text="{{ 'FORM.OK' | translate }}">
             @for (str of vocabulary.grades; track str) {
@@ -116,7 +116,7 @@
           </ion-col>
           <ion-col size="6">
             <ion-item>
-              <ion-label position="stacked">{{ 'FORM.UPHILL' | translate }}</ion-label>
+              <ion-label position="stacked">{{ 'FORM.UPHILL' | translate }} <span class="req">*</span></ion-label>
               <ion-select formControlName="UphillSide" cancel-text="{{ 'FORM.CANCEL' | translate }}"
                 ok-text="{{ 'FORM.OK' | translate }}">
                 @for (str of vocabulary.sides; track str) {
@@ -131,7 +131,7 @@
           </ion-col>
           <ion-col size="6">
             <ion-item>
-              <ion-label position="stacked">{{ 'FORM.DOWNHILL' | translate }}</ion-label>
+              <ion-label position="stacked">{{ 'FORM.DOWNHILL' | translate }} <span class="req">*</span></ion-label>
               <ion-select formControlName="DownhillSide" cancel-text="{{ 'FORM.CANCEL' | translate }}"
                 ok-text="{{ 'FORM.OK' | translate }}">
                 @for (str of vocabulary.sides; track str) {
@@ -146,7 +146,7 @@
           </ion-col>
         </ion-row>
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.MAIN-SNOW-TYPE' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.MAIN-SNOW-TYPE' | translate }} <span class="req">*</span></ion-label>
           <ion-select formControlName="MainSnowType" cancel-text="{{ 'FORM.CANCEL' | translate }}"
             ok-text="{{ 'FORM.OK' | translate }}">
             @for (str of vocabulary.snow_types; track str) {
@@ -172,7 +172,7 @@
           [errors]="newReportForm.get('OtherSnowType').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.SNOW-RATE' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.SNOW-RATE' | translate }} <span class="req">*</span></ion-label>
           <ion-select formControlName="SnowRate" cancel-text="{{ 'FORM.CANCEL' | translate }}"
             ok-text="{{ 'FORM.OK' | translate }}">
             @for (str of vocabulary.snow_rates; track str) {
@@ -206,7 +206,7 @@
           [errors]="newReportForm.get('AvalancheRisk').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.TRIP-RATE' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.TRIP-RATE' | translate }} <span class="req">*</span></ion-label>
           <ion-select formControlName="TripRate" cancel-text="{{ 'FORM.CANCEL' | translate }}"
             ok-text="{{ 'FORM.OK' | translate }}">
             @for (str of vocabulary.trip_rates; track str) {
@@ -257,7 +257,7 @@
           [errors]="newReportForm.get('TripName').errors"></validation-error>
         }
         <ion-item>
-          <ion-label position="stacked">{{ 'FORM.USER' | translate }}</ion-label>
+          <ion-label position="stacked">{{ 'FORM.USER' | translate }} <span class="req">*</span></ion-label>
           <ion-input type="text" formControlName="User"></ion-input>
         </ion-item>
         @if (displayValidationErrorsByName('User')) {
